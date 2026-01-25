@@ -57,82 +57,23 @@ namespace Tut2_s20123_Tests
         {
             Assert.That(rectangle.CalculateVolume(), Is.EqualTo(0.000).Within(0.001));
         }
+        
+        [Test]
+        public void Sphere_WithRadiusZero_HasZeroAreaAndVolume()
+        {
+            IShape sphere = new Sphere(0);
+            Assert.That(sphere.CalculateArea(), Is.EqualTo(0.000).Within(0.001));
+            Assert.That(sphere.CalculateVolume(), Is.EqualTo(0.000).Within(0.001));
+        }
+
+        [Test]
+        public void Cube_WithSideOne_HasCorrectAreaAndVolume()
+        {
+            IShape cube = new Cube(1);
+            Assert.That(cube.CalculateArea(), Is.EqualTo(6.000).Within(0.001));
+            Assert.That(cube.CalculateVolume(), Is.EqualTo(1.000).Within(0.001));
+        }
+
     }
 }
 
-namespace Tut2_s20123
-{
-    public class Calculator
-    {
-        private readonly double a;
-        private readonly double b;
-        private readonly char op;
-
-        public Calculator(double a, double b, char op)
-        {
-            this.a = a;
-            this.b = b;
-            this.op = op;
-        }
-
-        public double Calculate()
-        {
-            return op switch
-            {
-                '+' => a + b,
-                '-' => a - b,
-                '*' => a * b,
-                '/' => b != 0 ? a / b : throw new DivideByZeroException(),
-                _ => throw new InvalidOperationException("Invalid operator")
-            };
-        }
-    }
-}
-
-namespace Tut2_s20123_Tests
-{
-    public class CalculatorTests
-    {
-        [Test]
-        public void TestAddition()
-        {
-            var calc = new Tut2_s20123.Calculator(5, 3, '+');
-            Assert.That(calc.Calculate(), Is.EqualTo(8));
-        }
-
-        [Test]
-        public void TestSubtraction()
-        {
-            var calc = new Tut2_s20123.Calculator(10, 4, '-');
-            Assert.That(calc.Calculate(), Is.EqualTo(6));
-        }
-
-        [Test]
-        public void TestMultiplication()
-        {
-            var calc = new Tut2_s20123.Calculator(6, 7, '*');
-            Assert.That(calc.Calculate(), Is.EqualTo(42));
-        }
-
-        [Test]
-        public void TestDivision()
-        {
-            var calc = new Tut2_s20123.Calculator(20, 5, '/');
-            Assert.That(calc.Calculate(), Is.EqualTo(4));
-        }
-
-        [Test]
-        public void TestDivisionByZero()
-        {
-            var calc = new Tut2_s20123.Calculator(10, 0, '/');
-            Assert.Throws<DivideByZeroException>(() => calc.Calculate());
-        }
-
-        [Test]
-        public void TestInvalidOperator()
-        {
-            var calc = new Tut2_s20123.Calculator(5, 5, '%');
-            Assert.Throws<InvalidOperationException>(() => calc.Calculate());
-        }
-    }
-}
